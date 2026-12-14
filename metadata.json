@@ -1,0 +1,10 @@
+{
+  "name": "ShortCraft Studio",
+  "description": "Local-first short-form video production dashboard for moving from topic to ready-to-publish YouTube Shorts and Instagram Reels with short-engine integration.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
