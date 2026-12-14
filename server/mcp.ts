@@ -950,9 +950,16 @@ export async function handleMcpJsonRpc(body: unknown): Promise<JsonRpcResponse |
   }
 }
 
+export function isMcpAuthEnabled(): boolean {
+  return (
+    String(process.env.MCP_REQUIRE_AUTH || '').trim().toLowerCase() === 'true' &&
+    Boolean((process.env.MCP_AUTH_TOKEN || '').trim())
+  );
+}
+
 export function verifyMcpBearerAuth(authHeader: string | undefined): boolean {
+  if (!isMcpAuthEnabled()) return true;
   const configuredToken = (process.env.MCP_AUTH_TOKEN || '').trim();
-  if (!configuredToken) return true;
   if (!authHeader || !authHeader.startsWith('Bearer ')) return false;
   const candidate = authHeader.slice('Bearer '.length).trim();
   const a = Buffer.from(candidate);

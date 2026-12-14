@@ -258,8 +258,8 @@ export const McpConnectModal: React.FC<McpConnectModalProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <span className="text-[11px] text-slate-500">
                 {info?.authProtected
-                  ? 'Bearer token auth enabled via MCP_AUTH_TOKEN in Settings > Secrets.'
-                  : 'Optional: set MCP_AUTH_TOKEN in Settings > Secrets to require Bearer auth.'}
+                  ? 'Bearer token auth enabled via MCP_REQUIRE_AUTH=true & MCP_AUTH_TOKEN.'
+                  : 'No authentication required — ready for Claude & ChatGPT connectors.'}
               </span>
               <button
                 type="button"

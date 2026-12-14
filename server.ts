@@ -33,6 +33,7 @@ import { concatWavSegments } from './server/wav.ts';
 import { parseTaggedScript } from './src/data/audioTags.ts';
 import {
   handleMcpJsonRpc,
+  isMcpAuthEnabled,
   MCP_PROTOCOL_VERSION,
   MCP_SERVER_INFO,
   MCP_TOOLS,
@@ -1241,7 +1242,7 @@ async function startServer() {
       protocolVersion: MCP_PROTOCOL_VERSION,
       endpointPath: '/api/mcp',
       transport: 'streamable-http',
-      authProtected: Boolean((process.env.MCP_AUTH_TOKEN || '').trim()),
+      authProtected: isMcpAuthEnabled(),
       tools: MCP_TOOLS.map((t) => ({
         name: t.name,
         description: t.description,
