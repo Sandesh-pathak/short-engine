@@ -24,7 +24,7 @@ import {
 import { VOICE_PERSONAS } from '../src/data/voices.ts';
 
 export const MCP_PROTOCOL_VERSION = '2025-03-26';
-export const SUPPORTED_MCP_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'] as const;
+export const SUPPORTED_MCP_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'] as const;
 export const MCP_SERVER_INFO = {
   name: 'shortcraft-studio-mcp',
   version: '1.0.0',
